@@ -137,7 +137,7 @@ Holidays_Sources = [
 
     ["https://calendar.google.com/calendar/ical/en.christian%23holiday%40group.v.calendar.google.com/public/basic.ics", "✝️ ", " (Christian)"],
     ["https://calendar.google.com/calendar/ical/en.hinduism%23holiday%40group.v.calendar.google.com/public/basic.ics", "🕉️ ", " (Hindu)"],
-    ["https://calendar.google.com/calendar/ical/en.judaism%23holiday%40group.v.calendar.google.com/public/basic.ics", "✡️  ", " (Jewish)"],
+    ["https://calendar.google.com/calendar/ical/en.judaism%23holiday%40group.v.calendar.google.com/public/basic.ics", "✡️ ", " (Jewish)"],
     ["https://calendar.google.com/calendar/ical/en.islamic%23holiday%40group.v.calendar.google.com/public/basic.ics", "☪️ ", " (Muslim)"],
 
     ["https://ics.calendarlabs.com/577/fcc99924/Nyse_Market_Holidays.ics", "🏦 ", ""],
@@ -145,8 +145,8 @@ Holidays_Sources = [
 ]
 
 Arenas_Sources = [
-  ["https://www.chasecentercalendar.com/oraclepark.ics", "⚾", ""],
-  ["https://www.chasecentercalendar.com/chasecenter.ics", "🏀", ""],
+  ["https://www.chasecentercalendar.com/oraclepark.ics", "⚾ ", ""],
+  ["https://www.chasecentercalendar.com/chasecenter.ics", "🏀 ", ""],
 ]
 
 
@@ -171,6 +171,9 @@ def consolidate_icals(sources, calendar_name, filename):
 
     seen_timezones = set()
     for url, emoji, suffix in sources:
+        # print(url)
+        # print(emoji)
+        # print(suffix)
         source_cal = fetch_calendar(url)
         event_count = 0
 
@@ -190,7 +193,7 @@ def consolidate_icals(sources, calendar_name, filename):
             cal.add_component(event)
             event_count += 1
 
-        print(f"{emoji}: {event_count} events")
+        print(f"{emoji}:{event_count} events")
 
     write_calendar(cal, filename)
 
