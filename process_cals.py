@@ -128,23 +128,25 @@ def dawn_to_dusk_ical(
     write_calendar(cal, filename)
 
 
+# Each source: [url, title prefix, title suffix]
+# The prefix goes before the event title, the suffix goes after it.
 Holidays_Sources = [
-    ["https://calendar.google.com/calendar/ical/en.usa%23holiday%40group.v.calendar.google.com/public/basic.ics", "🇺🇸"],
-    ["https://calendar.google.com/calendar/ical/en.taiwan%23holiday%40group.v.calendar.google.com/public/basic.ics", "🇹🇼"],
-    ["https://calendar.google.com/calendar/ical/en.mexican%23holiday%40group.v.calendar.google.com/public/basic.ics", "🇲🇽"],
+    ["https://calendar.google.com/calendar/ical/en.usa%23holiday%40group.v.calendar.google.com/public/basic.ics", "🇺🇸 ", ""],
+    ["https://calendar.google.com/calendar/ical/en.taiwan%23holiday%40group.v.calendar.google.com/public/basic.ics", "🇹🇼 ", ""],
+    ["https://calendar.google.com/calendar/ical/en.mexican%23holiday%40group.v.calendar.google.com/public/basic.ics", "🇲🇽 ", ""],
 
-    ["https://calendar.google.com/calendar/ical/en.christian%23holiday%40group.v.calendar.google.com/public/basic.ics", "✝️ Christian: "],
-    ["https://calendar.google.com/calendar/ical/en.hinduism%23holiday%40group.v.calendar.google.com/public/basic.ics", "🕉️ Hindu: "],
-    ["https://calendar.google.com/calendar/ical/en.judaism%23holiday%40group.v.calendar.google.com/public/basic.ics", "✡️ Jewish: "],
-    ["https://calendar.google.com/calendar/ical/en.islamic%23holiday%40group.v.calendar.google.com/public/basic.ics", "☪️ Muslim: "],
+    ["https://calendar.google.com/calendar/ical/en.christian%23holiday%40group.v.calendar.google.com/public/basic.ics", "✝️ ", " (Christian)"],
+    ["https://calendar.google.com/calendar/ical/en.hinduism%23holiday%40group.v.calendar.google.com/public/basic.ics", "🕉️ ", " (Hindu)"],
+    ["https://calendar.google.com/calendar/ical/en.judaism%23holiday%40group.v.calendar.google.com/public/basic.ics", "✡️  ", " (Jewish)"],
+    ["https://calendar.google.com/calendar/ical/en.islamic%23holiday%40group.v.calendar.google.com/public/basic.ics", "☪️ ", " (Muslim)"],
 
-    ["https://ics.calendarlabs.com/577/fcc99924/Nyse_Market_Holidays.ics", "🏦"],
-    ["https://www.brownbearsw.com/calcium/icalendar/us_informal_holidays.ics", "🎈"],
+    ["https://ics.calendarlabs.com/577/fcc99924/Nyse_Market_Holidays.ics", "🏦 ", ""],
+    ["https://www.brownbearsw.com/calcium/icalendar/us_informal_holidays.ics", "🎈 ", ""],
 ]
 
 Arenas_Sources = [
-  ["https://www.chasecentercalendar.com/oraclepark.ics", "⚾"],
-  ["https://www.chasecentercalendar.com/chasecenter.ics", "🏀"],
+  ["https://www.chasecentercalendar.com/oraclepark.ics", "⚾", ""],
+  ["https://www.chasecentercalendar.com/chasecenter.ics", "🏀", ""],
 ]
 
 
@@ -168,7 +170,7 @@ def consolidate_icals(sources, calendar_name, filename):
     cal.add("x-wr-calname", calendar_name)
 
     seen_timezones = set()
-    for url, emoji in sources:
+    for url, emoji, suffix in sources:
         source_cal = fetch_calendar(url)
         event_count = 0
 
@@ -180,11 +182,11 @@ def consolidate_icals(sources, calendar_name, filename):
 
         for event in source_cal.walk("VEVENT"):
             summary = str(event.get("summary", ""))
-            event["summary"] = f"{emoji} {summary}"
+            event["summary"] = f"{emoji}{summary}{suffix}"
             original_uid = event.get("uid")
             if original_uid is None:
                 original_uid = f"{event_count}@holidays"
-            event["uid"] = f"{emoji} {original_uid}"
+            event["uid"] = f"{emoji}{original_uid}"
             cal.add_component(event)
             event_count += 1
 
